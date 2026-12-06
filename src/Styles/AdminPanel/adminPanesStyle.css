@@ -1,0 +1,43 @@
+.adminPage {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width: 95vw;
+  min-width: var(--min_width);
+  height: 80vh;
+  margin-top: calc(var(--header-height-desktop) * 1.2);
+}
+
+.login {
+  background-color: burlywood;
+  height: 75%;
+  width: 55%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+
+  input,
+  button {
+    display: block;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 32px 15px 28px;
+    font-size: 28px;
+
+    width: 65%;
+  }
+
+  button {
+    
+    &:active {
+      background-color: gray;
+      color: white;
+    }
+  }
+}

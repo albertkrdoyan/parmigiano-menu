@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router";
 
 import Footer from "./Components/Footer";
 import Main from "./Components/Main";
 import Header from "./Components/Header";
+import { AdminPanelComp } from "./Components/AdminPanel/AdminPage";
 
 import "./Styles/App.css";
 
@@ -18,6 +20,20 @@ const App = () => {
   const OnLangChange = (value) => {
     setLanguage(value);
   };
+
+  // visit calc
+  useEffect(() => {
+    const AddIpToDB = async () => {
+      try {
+        const res = await fetch(`${API_URL}/`);
+        console.log('visit')
+      } catch {
+        console.log('visit failed')
+      }
+    };
+
+    AddIpToDB();
+  }, []);
 
   // loads submenu from server
   useEffect(() => {
@@ -104,16 +120,26 @@ const App = () => {
         setIsLoading={setIsLoading}
         setIsSMSBLoading={setIsSMSBLoading}
       />
-      <Main
-        language={language}
-        subMenu={subMenu}
-        selectedSMI={selectedSMI}
-        setSelectedSMI={setSelectedSMI}
-        isLoading={isLoading}
-        setIsLoading={setIsLoading}
-        isSMSBLoading={isSMSBLoading}
-        setIsSMSBLoading={setIsSMSBLoading}
-      />
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Main
+                language={language}
+                subMenu={subMenu}
+                selectedSMI={selectedSMI}
+                setSelectedSMI={setSelectedSMI}
+                isLoading={isLoading}
+                setIsLoading={setIsLoading}
+                isSMSBLoading={isSMSBLoading}
+                setIsSMSBLoading={setIsSMSBLoading}
+              />
+            }
+          />
+          <Route path="/adminPanelw398rjh3fj3w09fj3hii" element={<AdminPanelComp />} />
+        </Routes>
+      </BrowserRouter>
       <Footer language={language} />
     </>
   );
