@@ -26,9 +26,10 @@ const App = () => {
     const AddIpToDB = async () => {
       try {
         const res = await fetch(`${API_URL}/`);
-        console.log('visit')
-      } catch {
-        console.log('visit failed')
+        // console.log('visit')
+      } catch(err) {
+        console.error(err)
+        // console.log('visit failed')
       }
     };
 
