@@ -138,7 +138,7 @@ const App = () => {
               />
             }
           />
-          <Route path="/adminPanelw398rjh3fj3w09fj3hii" element={<AdminPanelComp />} />
+          <Route path="/adminPanel" element={<AdminPanelComp />} />
         </Routes>
       </BrowserRouter>
       <Footer language={language} />
