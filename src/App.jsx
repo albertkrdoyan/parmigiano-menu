@@ -7,6 +7,7 @@ import Header from "./Components/Header";
 import { AdminPanelComp } from "./Components/AdminPanel/AdminPage";
 
 import "./Styles/App.css";
+import Snowfall from "./Components/Snowfall";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -27,8 +28,8 @@ const App = () => {
       try {
         const res = await fetch(`${API_URL}/`);
         // console.log('visit')
-      } catch(err) {
-        console.error(err)
+      } catch (err) {
+        console.error(err);
         // console.log('visit failed')
       }
     };
@@ -125,7 +126,8 @@ const App = () => {
         <Routes>
           <Route
             path="/"
-            element={
+            element={[
+              <Snowfall />,
               <Main
                 language={language}
                 subMenu={subMenu}
@@ -135,8 +137,8 @@ const App = () => {
                 setIsLoading={setIsLoading}
                 isSMSBLoading={isSMSBLoading}
                 setIsSMSBLoading={setIsSMSBLoading}
-              />
-            }
+              />,
+            ]}
           />
           <Route path="/adminPanel" element={<AdminPanelComp />} />
         </Routes>

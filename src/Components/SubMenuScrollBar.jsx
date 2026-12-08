@@ -8,7 +8,7 @@ export const SubMenuScrollBar = ({
   isLoading,
   setIsLoading,
   isSMSBLoading,
-  setIsSMSBLoading
+  setIsSMSBLoading,
 }) => {
   const scrollRef = useRef(null);
   const itemRefs = useRef([]);
@@ -19,6 +19,8 @@ export const SubMenuScrollBar = ({
   const hasMoved = useRef(false);
 
   const [dragging, setDragging] = useState(false);
+
+  const isChristmas = true;
 
   const handleMouseDown = (e) => {
     if (e.button !== 0) return;
@@ -115,7 +117,7 @@ export const SubMenuScrollBar = ({
           subMenu.map((item, index) => (
             <li
               key={index}
-              className={selectedSMI === index ? "selected-item" : ""}
+              className={selectedSMI === index ? ("selected-item" + (isChristmas ? " use-santa-hat" : "")) : ""}
               ref={(el) => (itemRefs.current[index] = el)}
               onClick={() => {
                 setSelectedSMI(index);
