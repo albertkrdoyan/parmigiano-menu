@@ -127,8 +127,8 @@ const App = () => {
           <Route
             path="/"
             element={[
-              <Snowfall />,
-              <Main
+              <Snowfall key={1} />,
+              <Main key={2}
                 language={language}
                 subMenu={subMenu}
                 selectedSMI={selectedSMI}

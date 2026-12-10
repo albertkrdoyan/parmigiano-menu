@@ -1,31 +1,117 @@
 
 import "../Styles/Snowfall.css";
 
-const snowflakes = Array.from({ length: 60 }, (_, i) => ({
-  id: i,
-  left: `${Math.random() * 100}%`,
-  animationDuration: `${5 + Math.random() * 10}s`,
-  animationDelay: `${Math.random() * 10}s`,
-  size: `${3 + Math.random() * 5}px`,
-  opacity: 0.3 + Math.random() * 0.7,
-}));
+const snowflakeImages = [
+  "/Snowflakes/snowflake-1.svg",
+  "/Snowflakes/snowflake-2.svg",
+  "/Snowflakes/snowflake-3.svg",
+  "/Snowflakes/snowflake-4.svg",
+  "/Snowflakes/snowflake-5.svg",
+];
+
+const shuffleImages = (count) => {
+  const images = [];
+
+  while (images.length < count) {
+    images.push(...snowflakeImages);
+  }
+
+  return images.sort(() => Math.random() - 0.5).slice(0, count);
+};
+
+const createSnowflakes = (count, settings) => {
+  const images = shuffleImages(count);
+
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    image: images[i],
+
+    left: Math.random() * 100,
+    size: settings.minSize + Math.random() * settings.sizeRange,
+    duration: settings.minDuration + Math.random() * settings.durationRange,
+    delay: -Math.random() * 20,
+    drift: -settings.wind + Math.random() * settings.wind * 2,
+
+    sway: 10 + Math.random() * 30,
+
+    opacity: Math.min(
+      1,
+      settings.minOpacity + Math.random() * settings.opacityRange
+    ),
+
+    blur: settings.blur,
+    rotation: Math.random() * 360,
+  }));
+};
+
+const layers = [
+  {
+    name: "background",
+    flakes: createSnowflakes(35, {
+      minSize: 3,
+      sizeRange: 3,
+      minDuration: 15,
+      durationRange: 12,
+      wind: 35,
+      minOpacity: 0.4,
+      opacityRange: 0.35,
+      blur: 0.4,
+    }),
+  },
+  {
+    name: "middle",
+    flakes: createSnowflakes(40, {
+      minSize: 5,
+      sizeRange: 5,
+      minDuration: 9,
+      durationRange: 8,
+      wind: 65,
+      minOpacity: 0.5,
+      opacityRange: 0.4,
+      blur: 0.2,
+    }),
+  },
+  {
+    name: "foreground",
+    flakes: createSnowflakes(35, {
+      minSize: 10,
+      sizeRange: 8,
+      minDuration: 5,
+      durationRange: 5,
+      wind: 100,
+      minOpacity: 0.45,
+      opacityRange: 0.4,
+      blur: 1,
+    }),
+  },
+];
 
 export default function Snowfall() {
   return (
     <div className="snowfall">
-      {snowflakes.map((snow) => (
-        <span
-          key={snow.id}
-          className="snowflake"
-          style={{
-            left: snow.left,
-            animationDuration: snow.animationDuration,
-            animationDelay: snow.animationDelay,
-            width: snow.size,
-            height: snow.size,
-            opacity: snow.opacity,
-          }}
-        />
+      {layers.map((layer) => (
+        <div className={`snow-layer ${layer.name}`} key={layer.name}>
+          {layer.flakes.map((snow) => (
+            <img
+              key={snow.id}
+              src={snow.image}
+              className="snowflake"
+              alt=""
+              draggable="false"
+              style={{
+                "--left": `${snow.left}%`,
+                "--size": `${snow.size}px`,
+                "--duration": `${snow.duration}s`,
+                "--delay": `${snow.delay}s`,
+                "--drift": `${snow.drift}px`,
+                "--sway": `${snow.sway}px`,
+                "--opacity": snow.opacity,
+                "--blur": `${snow.blur}px`,
+                "--rotation": `${snow.rotation}deg`,
+              }}
+            />
+          ))}
+        </div>
       ))}
     </div>
   );
