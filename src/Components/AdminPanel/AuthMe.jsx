@@ -32,7 +32,7 @@ const AuthMe = ({setIsMenuPage}) => {
     _fetch();
   }, []);
 
-  return <div style={{ background: "red", scale: "5" }}>AUTH-ME</div>;
+  return <div className="loading-test">AUTH-ME</div>;
 };
 
 export default AuthMe;

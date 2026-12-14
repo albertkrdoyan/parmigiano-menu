@@ -129,7 +129,7 @@ export const AdminPanelComp = ({ setIsMenuPage }) => {
   return (
     <div className="adminPage">
       {loading ? (
-        <div style={{ background: "red", scale: "2.5" }}>LOADING</div>
+        <div className="loading-test">LOADING</div>
       ) : isLoggedIn ? (
         <Dashboard />
       ) : (

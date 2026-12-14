@@ -1,4 +1,3 @@
-
 import "../Styles/Snowfall.css";
 
 const snowflakeImages = [
@@ -36,7 +35,7 @@ const createSnowflakes = (count, settings) => {
 
     opacity: Math.min(
       1,
-      settings.minOpacity + Math.random() * settings.opacityRange
+      settings.minOpacity + Math.random() * settings.opacityRange,
     ),
 
     blur: settings.blur,
@@ -86,6 +85,20 @@ const layers = [
   },
 ];
 
+const setSnowflakeStyles = (element, snow) => {
+  if (!element) return;
+
+  element.style.setProperty("--left", `${snow.left}%`);
+  element.style.setProperty("--size", `${snow.size}px`);
+  element.style.setProperty("--duration", `${snow.duration}s`);
+  element.style.setProperty("--delay", `${snow.delay}s`);
+  element.style.setProperty("--drift", `${snow.drift}px`);
+  element.style.setProperty("--sway", `${snow.sway}px`);
+  element.style.setProperty("--opacity", snow.opacity);
+  element.style.setProperty("--blur", `${snow.blur}px`);
+  element.style.setProperty("--rotation", `${snow.rotation}deg`);
+};
+
 export default function Snowfall() {
   return (
     <div className="snowfall">
@@ -94,21 +107,11 @@ export default function Snowfall() {
           {layer.flakes.map((snow) => (
             <img
               key={snow.id}
+              ref={(element) => setSnowflakeStyles(element, snow)}
               src={snow.image}
               className="snowflake"
               alt=""
               draggable="false"
-              style={{
-                "--left": `${snow.left}%`,
-                "--size": `${snow.size}px`,
-                "--duration": `${snow.duration}s`,
-                "--delay": `${snow.delay}s`,
-                "--drift": `${snow.drift}px`,
-                "--sway": `${snow.sway}px`,
-                "--opacity": snow.opacity,
-                "--blur": `${snow.blur}px`,
-                "--rotation": `${snow.rotation}deg`,
-              }}
             />
           ))}
         </div>

@@ -41,3 +41,8 @@
     }
   }
 }
+
+.loading-test {
+  background: red;
+  scale: 2.5;
+}
