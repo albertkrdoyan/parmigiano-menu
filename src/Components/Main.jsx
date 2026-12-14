@@ -1,6 +1,7 @@
 import { SubMenuScrollBar } from "./SubMenuScrollBar";
 import { MenuCardArea } from "./MenuCardArea";
 import "../Styles/Main.css";
+import { useEffect } from "react";
 
 const Main = ({
   language,
@@ -10,8 +11,13 @@ const Main = ({
   isLoading,
   setIsLoading,
   isSMSBLoading,
-  setIsSMSBLoading
+  setIsSMSBLoading,
+  setIsMenuPage
 }) => {
+  useEffect(()=>{
+    setIsMenuPage(true);
+  }, []);
+
   return (
     <main>
       <div id="scrollbar-container" className="scrollbar-container">

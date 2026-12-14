@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Link } from "react-router";
 import Footer from "./Components/Footer";
 import Main from "./Components/Main";
 import Header from "./Components/Header";
+import AuthMe from "./Components/AdminPanel/AuthMe";
 import { AdminPanelComp } from "./Components/AdminPanel/AdminPage";
 
 import "./Styles/App.css";
@@ -15,6 +16,7 @@ const App = () => {
   const [language, setLanguage] = useState("arm");
   const [subMenu, setSubMenu] = useState([]);
   const [selectedSMI, setSelectedSMI] = useState(0);
+  const [isMenuPage, setIsMenuPage] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [isSMSBLoading, setIsSMSBLoading] = useState(true);
 
@@ -24,6 +26,8 @@ const App = () => {
 
   // visit calc
   useEffect(() => {
+    if (!isMenuPage) return;
+
     const AddIpToDB = async () => {
       try {
         const res = await fetch(`${API_URL}/`);
@@ -39,6 +43,7 @@ const App = () => {
 
   // loads submenu from server
   useEffect(() => {
+    if (!isMenuPage) return;
     if (language === "def") return;
 
     const controller = new AbortController();
@@ -76,6 +81,8 @@ const App = () => {
 
   // for footer and header to scrool, because position fixed it wont move
   useEffect(() => {
+    if (!isMenuPage) return;
+
     const footer = document.querySelector("footer");
     const header = document.querySelector("header");
     const subMenuScrollbar = document.getElementById("scrollbar-container");
@@ -95,6 +102,8 @@ const App = () => {
 
   // position fixed scroll
   useEffect(() => {
+    if (!isMenuPage) return;
+
     const calculateHeight = () => {
       const header = document.querySelector("header");
       const scrollbar = document.querySelector(".scrollbar");
@@ -121,6 +130,7 @@ const App = () => {
         onLangChange={OnLangChange}
         setIsLoading={setIsLoading}
         setIsSMSBLoading={setIsSMSBLoading}
+        // setIsMenuPage={setIsMenuPage}
       />
       <BrowserRouter>
         <Routes>
@@ -128,7 +138,8 @@ const App = () => {
             path="/"
             element={[
               <Snowfall key={1} />,
-              <Main key={2}
+              <Main
+                key={2}
                 language={language}
                 subMenu={subMenu}
                 selectedSMI={selectedSMI}
@@ -137,10 +148,18 @@ const App = () => {
                 setIsLoading={setIsLoading}
                 isSMSBLoading={isSMSBLoading}
                 setIsSMSBLoading={setIsSMSBLoading}
+                setIsMenuPage={setIsMenuPage}
               />,
             ]}
           />
-          <Route path="/adminPanel" element={<AdminPanelComp />} />
+          <Route
+            path="/adminPanel"
+            element={<AdminPanelComp setIsMenuPage={setIsMenuPage} />}
+          />
+          <Route
+            path="/authme"
+            element={<AuthMe setIsMenuPage={setIsMenuPage} />}
+          />
         </Routes>
       </BrowserRouter>
       <Footer language={language} />

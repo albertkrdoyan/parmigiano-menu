@@ -1,19 +1,21 @@
-export const LogIn = ({loginFieldRef, passwFieldRef, loginBtnClick}) => {
+export const LogIn = ({ loginFieldRef, passwFieldRef, loginBtnClick }) => {
   return (
-    <div className="login">
+    <form className="login">
       <input
         type="text"
         id="login"
-        placeholder="Username"
+        placeholder="Email"
+        autoComplete="email"
         ref={loginFieldRef}
       />
       <input
         type="password"
         id="password"
         placeholder="********"
+        autoComplete="current-password"
         ref={passwFieldRef}
       />
       <button onClick={loginBtnClick}>LogIn</button>
-    </div>
+    </form>
   );
 };

@@ -60,27 +60,27 @@ const layers = [
   },
   {
     name: "middle",
-    flakes: createSnowflakes(40, {
+    flakes: createSnowflakes(35, {
       minSize: 5,
       sizeRange: 5,
       minDuration: 9,
       durationRange: 8,
-      wind: 65,
-      minOpacity: 0.5,
-      opacityRange: 0.4,
+      wind: 85,
+      minOpacity: 0.65,
+      opacityRange: 0.3,
       blur: 0.2,
     }),
   },
   {
     name: "foreground",
-    flakes: createSnowflakes(35, {
+    flakes: createSnowflakes(30, {
       minSize: 10,
       sizeRange: 8,
       minDuration: 5,
       durationRange: 5,
       wind: 100,
-      minOpacity: 0.45,
-      opacityRange: 0.4,
+      minOpacity: 0.65,
+      opacityRange: 0.3,
       blur: 1,
     }),
   },

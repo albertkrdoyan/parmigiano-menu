@@ -2,14 +2,16 @@ import { useRef, useState } from "react";
 import "../../Styles/AdminPanel/adminPanesStyle.css";
 import { Dashboard } from "./Dashboard";
 import { LogIn } from "./LogIn";
+import { useEffect } from "react";
 const API_URL = import.meta.env.VITE_API_URL;
 
-export const AdminPanelComp = () => {
+export const AdminPanelComp = ({ setIsMenuPage }) => {
   const loginFieldRef = useRef();
   const passwFieldRef = useRef();
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  // const [isAdmin, setIsAdmin] = useState(false);
 
   function checkUsername(uname) {
     return {
@@ -32,11 +34,10 @@ export const AdminPanelComp = () => {
   }
 
   const loginBtnClick = async (e) => {
-    e.preventDefault();
-
-    setLoading(true);
+    e.preventDefault();    
 
     try {
+      setLoading(true);
       const uNameInfo = checkUsername(loginFieldRef.current.value);
 
       for (const [rule, isValid] of Object.entries(uNameInfo)) {
@@ -67,15 +68,12 @@ export const AdminPanelComp = () => {
         }),
       });
 
-      const data = await response.json();
-
       if (!response.ok) {
-        alert(data.message);
+        alert("INCORRECT USERNAME OR PASSWORD...");
         return;
       }
 
       setIsLoggedIn(true);
-      // console.log(data);
     } catch (error) {
       console.error("Login error:", error);
       alert("Something went wrong. Please try again.");
@@ -83,6 +81,50 @@ export const AdminPanelComp = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    setIsMenuPage(false);
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const checkAuth = async () => {
+      try {
+        const res = await fetch(`${API_URL}/api-authme`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        if (res.status === 401) {
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+
+        if (isMounted && data.authenticated === true) {
+          setIsLoggedIn(true);
+          // setIsAdmin(data.user.access_type === "type_admin");
+        }
+      } catch (error) {
+        console.log("Authentication check failed:", error);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    checkAuth();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <div className="adminPage">

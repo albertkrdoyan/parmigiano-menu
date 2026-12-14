@@ -7,6 +7,7 @@ const Header = ({
   setIsLoading,
   isSMSBLoading,
   setIsSMSBLoading,
+  // setIsMenuPage
 }) => {
   return (
     <header>
