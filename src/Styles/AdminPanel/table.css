@@ -1,0 +1,51 @@
+
+.users-table-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 15px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.users-table thead {
+  background: #242424;
+  color: #c9a227;
+}
+
+.users-table th,
+.users-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e8e8e8;
+  white-space: nowrap;
+}
+
+.users-table th {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.users-table td {
+  font-size: 14px;
+  color: #333;
+}
+
+.users-table tbody tr {
+  transition: 0.2s ease;
+}
+
+.users-table tbody tr:hover {
+  background: #f8f5ed;
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none;
+}

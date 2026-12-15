@@ -1,4 +1,4 @@
-.adminPage {
+.dashboard {
   position: static;
   display: flex;
   flex-direction: column;
@@ -34,7 +34,6 @@
   }
 
   button {
-    
     &:active {
       background-color: gray;
       color: white;
@@ -42,7 +41,117 @@
   }
 }
 
-.loading-test {
-  background: red;
+/* HTML: <div class="loader"></div> */
+.loader {
   scale: 2.5;
+  width: 60px;
+  aspect-ratio: 4;
+  --c: var(--p-gold) 90%, #0000;
+  background:
+    radial-gradient(circle closest-side at left 6px top 50%, var(--c)),
+    radial-gradient(circle closest-side, var(--c)),
+    radial-gradient(circle closest-side at right 6px top 50%, var(--c));
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  animation: l4 750ms infinite alternate;
+}
+@keyframes l4 {
+  to {
+    width: 25px;
+    aspect-ratio: 1;
+  }
+}
+/* loader */
+
+.dashboard-panel {
+  height: 80dvh;
+  min-width: var(--min-width);
+  width: 90dvw;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+
+  .navbar {
+    height: 8dvh;
+    width: 85dvw;
+    background-color: rgb(109, 62, 62);
+    border-radius: 25px;
+    margin: 1.6dvh 0 1.6dvh 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .leftside {
+      margin-left: 2.5dvw;
+
+      .active {
+        background-color: #f7efe9;
+        background-position: 0 0;
+        color: #7b2121;
+        border-color: #7b2121;
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  .workarea {
+    height: 67.2dvh;
+    width: 85dvw;
+    background-color: green;
+    border-radius: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: start;
+  }
+}
+
+/* CSS */
+.logout-btn {
+  background: #7b2121;
+  border: 1px solid #7b2121;
+  border-radius: 6px;
+  box-shadow: rgba(60, 25, 25, 0.15) 1px 2px 4px;
+  box-sizing: border-box;
+  color: #f7efe9;
+  cursor: pointer;
+  display: inline-block;
+  font-family: nunito, roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 16px;
+  min-height: 40px;
+  outline: 0;
+  padding: 12px 14px;
+  text-align: center;
+  text-rendering: geometricprecision;
+  text-transform: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+  margin-right: 2.5dvw;
+  padding: 0 2dvw 0 2dvw;
+}
+
+.logout-btn:hover,
+.logout-btn:active {
+  background-color: #f7efe9;
+  background-position: 0 0;
+  color: #7b2121;
+  border-color: #7b2121;
+}
+
+.logout-btn:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 3px;
+}
+
+.logout-btn:active {
+  opacity: 0.75;
+  transform: translateY(1px);
 }

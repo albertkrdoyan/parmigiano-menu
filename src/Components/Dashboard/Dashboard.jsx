@@ -1,17 +1,17 @@
 import { useRef, useState } from "react";
 import "../../Styles/AdminPanel/adminPanesStyle.css";
-import { Dashboard } from "./Dashboard";
+import { UserPanel } from "./UserPanel";
 import { LogIn } from "./LogIn";
 import { useEffect } from "react";
+import { LoadingAnimation } from "./LoadingAnimation";
 const API_URL = import.meta.env.VITE_API_URL;
 
-export const AdminPanelComp = ({ setIsMenuPage }) => {
+export const Dashboard = ({ setIsMenuPage }) => {
   const loginFieldRef = useRef();
   const passwFieldRef = useRef();
 
   const [loading, setLoading] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  // const [isAdmin, setIsAdmin] = useState(false);
 
   function checkUsername(uname) {
     return {
@@ -34,7 +34,7 @@ export const AdminPanelComp = ({ setIsMenuPage }) => {
   }
 
   const loginBtnClick = async (e) => {
-    e.preventDefault();    
+    e.preventDefault();
 
     try {
       setLoading(true);
@@ -82,6 +82,31 @@ export const AdminPanelComp = ({ setIsMenuPage }) => {
     }
   };
 
+  const logoutBtnClick = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(`${API_URL}/api/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        alert("LOGOUT ISSUE");
+        return;
+      }
+
+      setIsLoggedIn(false);
+    } catch (error) {
+      console.error("Logout error:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     setIsMenuPage(false);
   }, []);
@@ -91,8 +116,8 @@ export const AdminPanelComp = ({ setIsMenuPage }) => {
 
     const checkAuth = async () => {
       try {
-        const res = await fetch(`${API_URL}/api-authme`, {
-          method: "GET",
+        const res = await fetch(`${API_URL}/api/authme`, {
+          method: "POST",
           credentials: "include",
         });
 
@@ -127,11 +152,11 @@ export const AdminPanelComp = ({ setIsMenuPage }) => {
   }, []);
 
   return (
-    <div className="adminPage">
+    <div className="dashboard">
       {loading ? (
-        <div className="loading-test">LOADING</div>
+        <LoadingAnimation />
       ) : isLoggedIn ? (
-        <Dashboard />
+        <UserPanel logoutBtnClick={logoutBtnClick}/>
       ) : (
         <LogIn
           loginFieldRef={loginFieldRef}

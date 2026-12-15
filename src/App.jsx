@@ -4,8 +4,7 @@ import { BrowserRouter, Routes, Route, Link } from "react-router";
 import Footer from "./Components/Footer";
 import Main from "./Components/Main";
 import Header from "./Components/Header";
-import AuthMe from "./Components/AdminPanel/AuthMe";
-import { AdminPanelComp } from "./Components/AdminPanel/AdminPage";
+import { Dashboard } from "./Components/Dashboard/Dashboard";
 
 import "./Styles/App.css";
 import Snowfall from "./Components/Snowfall";
@@ -153,12 +152,8 @@ const App = () => {
             ]}
           />
           <Route
-            path="/adminPanel"
-            element={<AdminPanelComp setIsMenuPage={setIsMenuPage} />}
-          />
-          <Route
-            path="/authme"
-            element={<AuthMe setIsMenuPage={setIsMenuPage} />}
+            path="/dashboard"
+            element={<Dashboard setIsMenuPage={setIsMenuPage} />}
           />
         </Routes>
       </BrowserRouter>
