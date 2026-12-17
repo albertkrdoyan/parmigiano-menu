@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { MenuPage } from "./Pages/Menu";
-import { UsersPage } from "./Pages/UsersPage";
-import { AboutPage } from "./Pages/AboutPage";
+import { MenuPage } from "./MenuPage";
+import { UsersPage } from "./UsersPage";
+import { AboutPage } from "./AboutPage";
 
 const navbarItems = ["MENU", "USERS", "ABOUT"];
 const Pages = [<MenuPage/>, <UsersPage/>, <AboutPage/>];

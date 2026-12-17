@@ -153,7 +153,7 @@ const App = () => {
           />
           <Route
             path="/dashboard"
-            element={<Dashboard setIsMenuPage={setIsMenuPage} />}
+            element={<Dashboard setIsMenuPage={setIsMenuPage} language={language}/>}
           />
         </Routes>
       </BrowserRouter>

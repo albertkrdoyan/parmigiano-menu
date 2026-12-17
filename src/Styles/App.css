@@ -112,7 +112,8 @@ body::before {
 }
 
 /* Mobile */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 767px)
+ {
   header,
   .logo {
     height: var(--header-height-mobile);

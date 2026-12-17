@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useEffect } from "react";
-import { LoadingAnimation } from "../LoadingAnimation";
+import { LoadingAnimation } from "../Animation/LoadingAnimation";
 import "../../../Styles/AdminPanel/Menu.css";
 
 const API_URL = import.meta.env.VITE_API_URL;

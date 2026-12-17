@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
-import "../../Styles/AdminPanel/adminPanesStyle.css";
-import { UserPanel } from "./UserPanel";
-import { LogIn } from "./LogIn";
+import { UserPanel } from "./Pages/UserPanel";
+import { LogIn } from "./Pages/LogIn";
 import { useEffect } from "react";
-import { LoadingAnimation } from "./LoadingAnimation";
+import { LoadingAnimation } from "./Animation/LoadingAnimation";
+import "../../Styles/AdminPanel/adminPanesStyle.css";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
-export const Dashboard = ({ setIsMenuPage }) => {
+export const Dashboard = ({ setIsMenuPage, language }) => {
   const loginFieldRef = useRef();
   const passwFieldRef = useRef();
 
@@ -162,6 +163,7 @@ export const Dashboard = ({ setIsMenuPage }) => {
           loginFieldRef={loginFieldRef}
           passwFieldRef={passwFieldRef}
           loginBtnClick={loginBtnClick}
+          language={language}
         />
       )}
     </div>

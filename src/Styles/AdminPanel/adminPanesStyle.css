@@ -5,68 +5,18 @@
   justify-content: center;
   align-items: center;
 
+  /* background-color: red; */
+
   width: 95vw;
   min-width: var(--min_width);
   height: 80vh;
   margin-top: calc(var(--header-height-desktop) * 1.2);
 }
 
-.login {
-  background-color: burlywood;
-  height: 75%;
-  width: 55%;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-
-  input,
-  button {
-    display: block;
-    border: none;
-    border-radius: 12px;
-    padding: 15px 32px 15px 28px;
-    font-size: 28px;
-
-    width: 65%;
-  }
-
-  button {
-    &:active {
-      background-color: gray;
-      color: white;
-    }
-  }
-}
-
-/* HTML: <div class="loader"></div> */
-.loader {
-  scale: 2.5;
-  width: 60px;
-  aspect-ratio: 4;
-  --c: var(--p-gold) 90%, #0000;
-  background:
-    radial-gradient(circle closest-side at left 6px top 50%, var(--c)),
-    radial-gradient(circle closest-side, var(--c)),
-    radial-gradient(circle closest-side at right 6px top 50%, var(--c));
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  animation: l4 750ms infinite alternate;
-}
-@keyframes l4 {
-  to {
-    width: 25px;
-    aspect-ratio: 1;
-  }
-}
-/* loader */
-
 .dashboard-panel {
-  height: 80dvh;
-  min-width: var(--min-width);
-  width: 90dvw;
+  height: 80%;
+  width: 90%;
+  min-width: var(--min-width);  
 
   display: flex;
   flex-direction: column;
@@ -109,7 +59,6 @@
   }
 }
 
-/* CSS */
 .logout-btn {
   background: #7b2121;
   border: 1px solid #7b2121;

@@ -1,0 +1,336 @@
+.login {
+  background-color: #35251d;
+  color: #f7efe9;
+
+  height: 90%;
+  width: 55%;
+  min-height: 550px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+
+  border-radius: 35px;
+  box-sizing: border-box;
+  padding: 25px;
+
+  form {
+    width: 70%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+    line-height: normal;
+
+    label {
+      margin-right: auto;
+      margin-top: 20px;
+      font-size: 1.15em;
+      color: #e5d5c3;
+    }
+
+    .underbox {
+      width: 100%;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+
+      .checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        p {
+          margin: 0;
+          font-size: 1.15em;
+          white-space: nowrap;
+        }
+
+        input {
+          width: auto;
+          scale: 1.3;
+          accent-color: #c9a227;
+          margin: 0;
+          cursor: pointer;
+        }
+      }
+
+      .fpcn {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        font-size: 1.15em;
+        text-wrap: nowrap;
+
+        span {
+          font-weight: bold;
+          color: #d9b85b;
+          cursor: pointer;
+          transition: color 0.2s ease;
+          margin-left: 10px;
+
+          &:hover {
+            color: #f3d77e;
+          }
+        }
+      }
+    }
+  }
+
+  input,
+  button {
+    display: block;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 28px;
+    font-size: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  input {
+    background-color: #f7efe9;
+    color: #35251d;
+    outline: 2px solid transparent;
+    transition:
+      outline 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:focus {
+      outline: 2px solid #c9a227;
+      box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.15);
+    }
+
+    &::placeholder {
+      color: #927f70;
+    }
+  }
+
+  button {
+    margin-top: 15px;
+    font-weight: bold;
+    background-color: #c9a227;
+    color: #292522;
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      transform 0.15s ease;
+
+    &:hover {
+      background-color: #ddbb50;
+    }
+
+    &:active {
+      background-color: #ae891d;
+      transform: scale(0.98);
+    }
+  }
+
+  p {
+    max-width: 80%;
+    font-size: 1.15em;
+    padding: 0 36px;
+  }
+
+  .signup {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 1.15em;
+    margin-top: 15px;
+    text-wrap: nowrap;
+
+    span {
+      font-weight: bold;
+      color: #d9b85b;
+      cursor: pointer;
+      transition: color 0.2s ease;      
+        margin-left: 10px;
+
+      &:hover {
+        color: #f3d77e;
+      }
+    }
+  }
+}
+
+/* =========================================
+   EXTRA SMALL DEVICES: up to 475px
+========================================= */
+
+@media screen and (max-width: 475px) {
+  .login {
+    width: 94%;
+    height: auto;
+    min-height: 520px;
+    padding: 25px 18px;
+    border-radius: 22px;
+
+    form {
+      width: 100%;
+      gap: 14px;
+
+      label {
+        font-size: 0.95em;
+        margin-top: 12px;
+      }
+
+      .underbox {
+        flex-wrap: wrap;
+        gap: 12px;
+
+        .checkbox {
+          p {
+            font-size: 0.85em;
+          }
+        }
+
+        .fpcn {
+          font-size: 0.85em;
+        }
+      }
+    }
+
+    input,
+    button {
+      font-size: 16px;
+      padding: 13px 16px;
+      border-radius: 10px;
+    }
+
+    p {
+      max-width: 100%;
+      font-size: 0.9em;
+      padding: 0 8px;
+      text-align: center;
+    }
+
+    .signup {
+      font-size: 0.9em;
+      flex-wrap: wrap;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+}
+
+/* =========================================
+   SMALL DEVICES: 476px - 767px
+========================================= */
+
+@media screen and (min-width: 476px) and (max-width: 767px) {
+  .login {
+    width: 85%;
+    height: auto;
+    min-height: 540px;
+    padding: 30px;
+    border-radius: 25px;
+
+    form {
+      width: 90%;
+      gap: 16px;
+
+      label {
+        font-size: 1em;
+      }
+
+      .underbox {
+        .checkbox p {
+          font-size: 0.95em;
+        }
+
+        .fpcn {
+          font-size: 0.95em;
+        }
+      }
+    }
+
+    input,
+    button {
+      font-size: 17px;
+      padding: 14px 20px;
+    }
+
+    p {
+      font-size: 1em;
+      max-width: 95%;
+      padding: 0 12px;
+      text-align: center;
+    }
+
+    .signup {
+      font-size: 1em;
+    }
+  }
+}
+
+/* =========================================
+   TABLETS: 768px - 1023px
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .login {
+    width: 75%;
+    height: auto;
+    min-height: 580px;
+    padding: 35px;
+    border-radius: 30px;
+
+    form {
+      width: 85%;
+      gap: 18px;
+
+      label {
+        font-size: 1.05em;
+      }
+
+      .underbox {
+        .checkbox p,
+        .fpcn {
+          font-size: 1em;
+        }
+      }
+    }
+
+    input,
+    button {
+      font-size: 18px;
+      padding: 15px 24px;
+    }
+
+    p {
+      font-size: 1.05em;
+    }
+  }
+}
+
+/* =========================================
+   DESKTOP: 1024px and above
+========================================= */
+
+@media screen and (min-width: 1024px) {
+  .login {
+    width: 55%;
+    max-width: 850px;
+    min-height: 600px;
+
+    form {
+      width: 70%;
+    }
+
+    input,
+    button {
+      font-size: 20px;
+    }
+  }
+}
