@@ -1,4 +1,4 @@
-import "../../../Styles/PageStyles/LoginPage.css";
+import "../../../Styles/PageStyles/LoginAndRegPage.css";
 
 const Language = {
   login: {
@@ -57,11 +57,12 @@ export const LogIn = ({
   passwFieldRef,
   loginBtnClick,
   language,
+  toggleLoginReg
 }) => {
   return (
     <div className="login">
-      <p>{Language.pageInfo[language]}</p>
-      <form>
+      <p className="header">{Language.pageInfo[language]}</p>
+      <form onSubmit={loginBtnClick}>
         <label htmlFor="login">{Language.Email[language]}</label>
         <input
           type="text"
@@ -69,18 +70,20 @@ export const LogIn = ({
           placeholder="Email"
           autoComplete="email"
           ref={loginFieldRef}
+          required
         />
-        <label htmlFor="login">{Language.Password[language]}</label>
+        <label htmlFor="password">{Language.Password[language]}</label>
         <input
           type="password"
           id="password"
           placeholder="********"
           autoComplete="current-password"
           ref={passwFieldRef}
+          required
         />
         <div className="underbox">
           <div className="checkbox">
-            <p>{Language.RememberMe[language]}</p>
+            <span>{Language.RememberMe[language]}</span>
             <input type="checkbox" />
           </div>
           <div className="fpcn">
@@ -88,12 +91,12 @@ export const LogIn = ({
             <span>{`${Language.FPCN.CN[language]}`}</span>
           </div>
         </div>
-        <button onClick={loginBtnClick}>{Language["login"][language]}</button>
-        <div className="signup">
-          {Language.SignUp.FP[language]}
-          <span>{Language.SignUp.SP[language]}</span>
-        </div>
+        <button type="submit">{Language.login[language]}</button>
       </form>
+      <div className="signup">
+        {Language.SignUp.FP[language]}
+        <span onClick={toggleLoginReg}>{Language.SignUp.SP[language]}</span>
+      </div>
     </div>
   );
 };

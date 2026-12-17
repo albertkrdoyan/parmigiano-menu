@@ -1,8 +1,11 @@
 import { useRef, useState } from "react";
-import { UserPanel } from "./Pages/UserPanel";
-import { LogIn } from "./Pages/LogIn";
 import { useEffect } from "react";
+
+import { UserPanel } from "./Pages/UserPanel";
 import { LoadingAnimation } from "./Animation/LoadingAnimation";
+import { Registration } from "./Pages/RegistrationPage";
+import { LogIn } from "./Pages/LogIn";
+
 import "../../Styles/AdminPanel/adminPanesStyle.css";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -10,9 +13,11 @@ const API_URL = import.meta.env.VITE_API_URL;
 export const Dashboard = ({ setIsMenuPage, language }) => {
   const loginFieldRef = useRef();
   const passwFieldRef = useRef();
+  const repeatPasswFieldRef = useRef();
 
   const [loading, setLoading] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoginPage, setIsLoginPage] = useState(true);
 
   function checkUsername(uname) {
     return {
@@ -24,13 +29,13 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
     };
   }
 
-  function checkPassword(password) {
+  function checkPassword(password, loginmode = true) {
     return {
       minLength: password.length >= 8 && password.length <= 64,
-      // uppercase: /[A-Z]/.test(password),
-      // lowercase: /[a-z]/.test(password),
-      // number: /[0-9]/.test(password),
-      // special: /[!@#$%^&*(),.?":{}|<>+\-/]/.test(password),
+      uppercase: /[A-Z]/.test(password) || loginmode,
+      lowercase: /[a-z]/.test(password) || loginmode,
+      number: /[0-9]/.test(password) || loginmode,
+      special: /[!@#$%^&*(),.?":{}|<>+\-/]/.test(password) || loginmode,
     };
   }
 
@@ -108,6 +113,63 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
     }
   };
 
+  const regiserBtnClick = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+      const uNameInfo = checkUsername(loginFieldRef.current.value);
+      const passwInfo = checkPassword(passwFieldRef.current.value, false);
+
+      for (const [rule, isValid] of Object.entries(uNameInfo)) {
+        if (!isValid) {
+          alert("INCORRECT USERNAME FORMAT");
+          return;
+        }
+      }
+
+      for (const [rule, isValid] of Object.entries(passwInfo)) {
+        if (!isValid) {
+          alert("INCORRECT PASSWORD FORMAT");
+          return;
+        }
+      }
+
+      if (passwFieldRef.current.value !== repeatPasswFieldRef.current.value) {
+        alert("PASSWORDS DOES NOT MATCH");
+        return;
+      }
+
+      const response = await fetch(`${API_URL}/api/auth/register`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: loginFieldRef.current.value,
+          password: passwFieldRef.current.value,
+        }),
+      });
+
+      if (!response.ok) {
+        alert("REGISTRATION FAILD...");
+        return;
+      }
+
+      setIsLoggedIn(true);
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const toggleLoginReg = (e) => {
+    setIsLoginPage(!isLoginPage);
+  };
+
   useEffect(() => {
     setIsMenuPage(false);
   }, []);
@@ -157,13 +219,23 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
       {loading ? (
         <LoadingAnimation />
       ) : isLoggedIn ? (
-        <UserPanel logoutBtnClick={logoutBtnClick}/>
-      ) : (
+        <UserPanel logoutBtnClick={logoutBtnClick} />
+      ) : isLoginPage ? (
         <LogIn
           loginFieldRef={loginFieldRef}
           passwFieldRef={passwFieldRef}
           loginBtnClick={loginBtnClick}
+          toggleLoginReg={toggleLoginReg}
           language={language}
+        />
+      ) : (
+        <Registration
+          loginFieldRef={loginFieldRef}
+          passwFieldRef={passwFieldRef}
+          repeatPasswFieldRef={repeatPasswFieldRef}
+          regiserBtnClick={regiserBtnClick}
+          language={language}
+          toggleLoginReg={toggleLoginReg}
         />
       )}
     </div>

@@ -157,7 +157,7 @@ const App = () => {
           />
         </Routes>
       </BrowserRouter>
-      <Footer language={language} />
+      {isMenuPage ? <Footer language={language} /> : <></>}
     </>
   );
 };
