@@ -6,6 +6,9 @@ import Main from "./Components/Main";
 import Header from "./Components/Header";
 import { Dashboard } from "./Components/Dashboard/Dashboard";
 
+import { PrivacyPolicy } from "./Components/Dashboard/Pages/PrivacyPolicy";
+import {TermsOfService} from "./Components/Dashboard/Pages/TermsOfService";
+
 import "./Styles/App.css";
 import Snowfall from "./Components/Snowfall";
 
@@ -153,7 +156,17 @@ const App = () => {
           />
           <Route
             path="/dashboard"
-            element={<Dashboard setIsMenuPage={setIsMenuPage} language={language}/>}
+            element={
+              <Dashboard setIsMenuPage={setIsMenuPage} language={language} />
+            }
+          />
+          <Route
+            path="/privacy-policy"
+            element={<PrivacyPolicy setIsMenuPage={setIsMenuPage} />}
+          />
+          <Route
+            path="/terms-of-service"
+            element={<TermsOfService setIsMenuPage={setIsMenuPage} />}
           />
         </Routes>
       </BrowserRouter>

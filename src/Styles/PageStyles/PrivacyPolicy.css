@@ -1,0 +1,353 @@
+/* =========================================
+   PARMIGIANO — LEGAL PAGES
+   Privacy Policy & Terms of Service
+========================================= */
+
+.privacy-page {
+  --bg: #f7efe9;
+  --surface: #fffaf6;
+  --text: #35251f;
+  --muted: #806e64;
+  --burgundy: #7b2121;
+  --gold: #c9a227;
+  --border: rgba(123, 33, 33, 0.14);
+
+  min-height: 100vh;
+  width: 100%;
+  padding: 65px 20px;
+  box-sizing: border-box;
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Main container */
+
+.privacy-container {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 60px);
+  box-sizing: border-box;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  box-shadow: 0 15px 45px rgba(53, 37, 31, 0.07);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.privacy-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  padding-bottom: 35px;
+  margin-bottom: 38px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.privacy-brand {
+  color: var(--burgundy);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.privacy-subtitle {
+  margin-top: 7px;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.privacy-divider {
+  width: 65px;
+  height: 2px;
+  margin: 25px 0;
+
+  background: var(--gold);
+}
+
+.privacy-header h1 {
+  margin: 0;
+
+  color: var(--burgundy);
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.privacy-header p {
+  max-width: 520px;
+  margin: 16px 0 20px;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.privacy-updated {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.privacy-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.privacy-content section {
+  min-width: 0;
+}
+
+.privacy-content section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 0 14px;
+
+  color: var(--burgundy);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.privacy-content section h2::before {
+  content: "";
+  flex: 0 0 3px;
+
+  width: 3px;
+  height: 21px;
+  border-radius: 3px;
+
+  background: var(--gold);
+}
+
+.privacy-content section p {
+  margin: 0 0 12px;
+
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.privacy-content section p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   LISTS
+========================================= */
+
+.privacy-content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin: 13px 0 16px;
+  padding-left: 24px;
+}
+
+.privacy-content li {
+  padding-left: 4px;
+
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.privacy-content li::marker {
+  color: var(--gold);
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+.privacy-content a {
+  display: inline-block;
+  margin-top: 5px;
+
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: underline;
+  text-decoration-color: rgba(123, 33, 33, 0.3);
+  text-underline-offset: 4px;
+
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.privacy-content a:hover {
+  color: #a33232;
+  text-decoration-color: var(--gold);
+}
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.privacy-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+
+  margin-top: 17px;
+  padding: 20px 22px;
+
+  background: rgba(123, 33, 33, 0.035);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+}
+
+.privacy-contact strong {
+  margin-bottom: 3px;
+
+  color: var(--burgundy);
+  font-size: 15px;
+}
+
+.privacy-contact span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.privacy-contact a {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.privacy-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  margin-top: 45px;
+  padding-top: 28px;
+
+  border-top: 1px solid var(--border);
+}
+
+.privacy-footer > span {
+  color: var(--burgundy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.privacy-footer p {
+  margin: 10px 0;
+
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.privacy-footer small {
+  margin-top: 8px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .privacy-page {
+    padding: 20px 12px 35px;
+  }
+
+  .privacy-container {
+    padding: 28px 20px;
+    border-radius: 4px;
+  }
+
+  .privacy-header {
+    padding-bottom: 27px;
+    margin-bottom: 30px;
+  }
+
+  .privacy-brand {
+    font-size: 21px;
+    letter-spacing: 4px;
+  }
+
+  .privacy-subtitle {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .privacy-divider {
+    margin: 21px 0;
+  }
+
+  .privacy-header h1 {
+    font-size: 28px;
+  }
+
+  .privacy-header p {
+    font-size: 13px;
+  }
+
+  .privacy-content {
+    gap: 26px;
+  }
+
+  .privacy-content section h2 {
+    font-size: 16px;
+  }
+
+  .privacy-content section p,
+  .privacy-content li {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .privacy-contact {
+    padding: 17px;
+  }
+
+  .privacy-footer {
+    margin-top: 35px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-content a {
+    transition: none;
+  }
+}

@@ -1,0 +1,224 @@
+.verification-container {
+  width: min(100% - 32px, 600px);
+  margin: 0 auto;
+  padding: clamp(22px, 5vw, 35px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(14px, 3vw, 18px);
+  box-sizing: border-box;
+
+  background: #35251d;
+  color: #f7efe9;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.verification-icon {
+  width: clamp(60px, 15vw, 75px);
+  height: clamp(60px, 15vw, 75px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.15);
+  color: #e5bd55;
+  font-size: clamp(30px, 8vw, 38px);
+}
+
+.verification-container h2 {
+  margin: 0;
+  font-size: clamp(20px, 5vw, 25px);
+  line-height: 1.4;
+  font-weight: 700;
+  color: #e5bd55;
+  overflow-wrap: anywhere;
+}
+
+.verification-container p {
+  margin: 0;
+  color: #f0e5dc;
+  font-size: clamp(13px, 3.5vw, 15px);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.verification-email {
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #f7efe9;
+  font-size: clamp(13px, 3.5vw, 15px);
+  overflow-wrap: anywhere;
+}
+
+.verification-email strong {
+  color: #e5bd55;
+  font-weight: 600;
+}
+
+.verification-email span {
+  color: #fff;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.verification-container button {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: clamp(13px, 3.5vw, 15px);
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary {
+  background: #c9a227;
+  color: #21170e;
+  border: 1px solid #c9a227;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #e5bd55;
+  border: 1px solid #c9a227;
+}
+
+.btn-text {
+  min-height: 38px !important;
+  padding: 8px !important;
+  background: transparent;
+  border: none;
+  color: #d9c8bb;
+  opacity: 0.85;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: #e0b83f;
+    border-color: #e0b83f;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201, 162, 39, 0.12);
+    color: #fff;
+  }
+
+  .btn-text:hover {
+    opacity: 1;
+    color: #fff;
+  }
+}
+
+.verification-container button:focus-visible {
+  outline: 2px solid #f0cf70;
+  outline-offset: 3px;
+}
+
+.verification-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .verification-container {
+    width: calc(100% - 24px);
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 320px) {
+  .verification-container {
+    width: 100%;
+    padding: 18px 12px;
+  }
+
+  .verification-container h2 {
+    font-size: 19px;
+  }
+}
+
+.verification-container button {
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Primary button */
+.btn-primary {
+  box-shadow: 0 3px 10px rgba(201, 162, 39, 0.15);
+}
+
+.btn-primary:hover {
+  background: #e5bd55;
+  border-color: #e5bd55;
+  box-shadow: 0 6px 20px rgba(201, 162, 39, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Secondary button */
+.btn-secondary:hover {
+  background: rgba(201, 162, 39, 0.13);
+  border-color: #e5bd55;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(201, 162, 39, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Logout button */
+.btn-text:hover {
+  color: #fff;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Click effect */
+.verification-container button:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+/* Keyboard accessibility */
+.verification-container button:focus-visible {
+  outline: 2px solid #f0cf70;
+  outline-offset: 4px;
+}
+
+/* Disabled buttons */
+.verification-container button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .verification-container button {
+    transition: none;
+  }
+}

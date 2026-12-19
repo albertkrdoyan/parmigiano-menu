@@ -7,17 +7,22 @@ import { Registration } from "./Pages/RegistrationPage";
 import { LogIn } from "./Pages/LogIn";
 
 import "../../Styles/AdminPanel/adminPanesStyle.css";
+import { VerificationPage } from "./Pages/VerificationPage";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export const Dashboard = ({ setIsMenuPage, language }) => {
-  const loginFieldRef = useRef();
+  const loginFieldRef = useRef(null);
   const passwFieldRef = useRef();
   const repeatPasswFieldRef = useRef();
 
-  const [loading, setLoading] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
   const [isLoginPage, setIsLoginPage] = useState(true);
+
+  const [email, setEmail] = useState("");
+
+  const [loading, setLoading] = useState(true);
 
   function checkUsername(uname) {
     return {
@@ -79,6 +84,9 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         return;
       }
 
+      const data = await response.json();
+
+      setIsVerified(data.verified);
       setIsLoggedIn(true);
     } catch (error) {
       console.error("Login error:", error);
@@ -98,12 +106,11 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         method: "POST",
         credentials: "include",
       });
-
       if (!response.ok) {
         alert("LOGOUT ISSUE");
         return;
       }
-
+      setIsVerified(false);
       setIsLoggedIn(false);
     } catch (error) {
       console.error("Logout error:", error);
@@ -157,9 +164,40 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         return;
       }
 
+      const data = await response.json();
+
+      setIsVerified(data.verified);
       setIsLoggedIn(true);
     } catch (error) {
       console.error("Login error:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const resendEmailClick = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(`${API_URL}/api/email-send`, {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        alert("CANNOT RESEND CODE...");
+        return;
+      }
+
+      // const data = await response.json();
+
+      // setIsVerified(data.verified);
+      // setIsLoggedIn(true);
+    } catch (error) {
+      console.error("Code resend error:", error);
       alert("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -219,7 +257,15 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
       {loading ? (
         <LoadingAnimation />
       ) : isLoggedIn ? (
-        <UserPanel logoutBtnClick={logoutBtnClick} />
+        isVerified ? (
+          <UserPanel logoutBtnClick={logoutBtnClick} />
+        ) : (
+          <VerificationPage
+            language={language}
+            logoutBtnClick={logoutBtnClick}
+            resendEmailClick={resendEmailClick}
+          />
+        )
       ) : isLoginPage ? (
         <LogIn
           loginFieldRef={loginFieldRef}

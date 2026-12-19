@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MenuPage } from "./MenuPage";
 import { UsersPage } from "./UsersPage";
 import { AboutPage } from "./AboutPage";
+import { Button } from "../../Items/Button";
 
 const navbarItems = ["MENU", "USERS", "ABOUT"];
 const Pages = [<MenuPage/>, <UsersPage/>, <AboutPage/>];
@@ -31,9 +32,7 @@ export const UserPanel = ({ logoutBtnClick }) => {
           })}
         </div>
         <div className="righside">
-          <button className="logout-btn" role="button" onClick={logoutBtnClick}>
-            Log Out
-          </button>
+          <Button OnClick={logoutBtnClick}>Log Out</Button>
         </div>
       </div>
       <div className="workarea">
