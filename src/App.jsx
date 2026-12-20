@@ -32,7 +32,9 @@ const App = () => {
 
     const AddIpToDB = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/someurl`);
+        const res = await fetch(`${API_URL}/api/someurl`, {
+          method: "POST"
+        });
         console.log(res)
       } catch (err) {
         console.error(err);
