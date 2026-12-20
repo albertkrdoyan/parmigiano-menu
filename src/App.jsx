@@ -35,7 +35,6 @@ const App = () => {
         const res = await fetch(`${API_URL}/api/someurl`, {
           method: "POST"
         });
-        console.log(res)
       } catch (err) {
         console.error(err);
         // console.log('visit failed')
