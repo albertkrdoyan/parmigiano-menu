@@ -204,8 +204,8 @@ export const TermsOfService = ({setIsMenuPage}) => {
             <div className="privacy-contact">
               <strong>Parmigiano Italian Restaurant</strong>
               <span>Gyumri, Armenia</span>
-              <a href="https://parmigiano-menu.pages.dev">
-                parmigiano-menu.pages.dev
+              <a href="https://parmigiano-gyumri.com/">
+                https://parmigiano-gyumri.com
               </a>
               <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a>
             </div>
