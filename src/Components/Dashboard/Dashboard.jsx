@@ -17,7 +17,7 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
   const repeatPasswFieldRef = useRef();
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isVerified, setIsVerified] = useState(false);
+  const [isVerified, setIsVerified] = useState(true);
   const [isLoginPage, setIsLoginPage] = useState(true);
 
   const [email, setEmail] = useState("");
@@ -50,6 +50,7 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
     try {
       setLoading(true);
       const uNameInfo = checkUsername(loginFieldRef.current.value);
+      setEmail(loginFieldRef.current.value);
 
       for (const [rule, isValid] of Object.entries(uNameInfo)) {
         if (!isValid) {
@@ -164,10 +165,11 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         return;
       }
 
-      const data = await response.json();
-
-      setIsVerified(data.verified);
+      setEmail(loginFieldRef.current.value);
+      setIsVerified(false);
       setIsLoggedIn(true);
+      resendEmailClick();
+      // console.log()
     } catch (error) {
       console.error("Login error:", error);
       alert("Something went wrong. Please try again.");
@@ -176,9 +178,7 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
     }
   };
 
-  const resendEmailClick = async (e) => {
-    e.preventDefault();
-
+  const resendEmailClick = async () => {
     try {
       setLoading(true);
 
@@ -192,6 +192,22 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         return;
       }
 
+      const data = await response.json();
+      console.log(data)
+
+      // if (data.verified) {
+      //   // Email already verified.
+      // } else if (data.email_sent) {
+      //   // Show success message.
+      // } else if (data.error === "EMAIL_RATE_LIMIT") {
+      //   // Show rate limit message.
+      // } else if (data.error === "EMAIL_DELIVERY_FAILED") {
+      //   // Show restaurant contact information.
+      // } else if (data.error === "UNAUTHENTICATED") {
+      //   // Redirect to login.
+      // } else {
+      //   // Generic error.
+      // }
       // const data = await response.json();
 
       // setIsVerified(data.verified);
@@ -210,9 +226,6 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
 
   useEffect(() => {
     setIsMenuPage(false);
-  }, []);
-
-  useEffect(() => {
     let isMounted = true;
 
     const checkAuth = async () => {
@@ -234,7 +247,8 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
 
         if (isMounted && data.authenticated === true) {
           setIsLoggedIn(true);
-          // setIsAdmin(data.user.access_type === "type_admin");
+          setIsVerified(data.verified);
+          setEmail(data.user.email);
         }
       } catch (error) {
         console.log("Authentication check failed:", error);
@@ -264,6 +278,7 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
             language={language}
             logoutBtnClick={logoutBtnClick}
             resendEmailClick={resendEmailClick}
+            email={email}
           />
         )
       ) : isLoginPage ? (

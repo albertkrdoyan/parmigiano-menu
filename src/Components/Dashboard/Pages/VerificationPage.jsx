@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../../../Styles/PageStyles/verificationPage.css";
+import { useEffect } from "react";
 
 const Language = {
   title: {
@@ -34,9 +35,12 @@ const Language = {
   },
 };
 
-export const VerificationPage = ({ language, logoutBtnClick, resendEmailClick }) => {
-  const [email, setEmail] = useState("mymail@mail.am");
-
+export const VerificationPage = ({
+  language,
+  logoutBtnClick,
+  resendEmailClick,
+  email,
+}) => {
   return (
     <div className="verification-container">
       <div className="verification-icon">
@@ -52,11 +56,22 @@ export const VerificationPage = ({ language, logoutBtnClick, resendEmailClick })
         <span>{email}</span>
       </div>
 
-      <button type="button" className="btn-primary" onClick={resendEmailClick}>
+      <button
+        type="button"
+        className="btn-primary"
+        onClick={async (e) => {
+          e.preventDefault();
+          await resendEmailClick();
+        }}
+      >
         {Language.ResendEmail[language]}
       </button>
 
-      <button type="button" className="btn-secondary" onClick={() => {}}>
+      <button
+        type="button"
+        className="btn-secondary"
+        // onClick={}
+      >
         {Language.SignIn[language]}
       </button>
 
