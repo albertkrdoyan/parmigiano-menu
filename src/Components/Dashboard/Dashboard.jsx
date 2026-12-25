@@ -192,8 +192,8 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         return;
       }
 
-      const data = await response.json();
-      console.log(data)
+      // const data = await response.json();
+      // console.log(data)
 
       // if (data.verified) {
       //   // Email already verified.
@@ -246,8 +246,9 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         const data = await res.json();
 
         if (isMounted && data.authenticated === true) {
+          // console.log(data);
           setIsLoggedIn(true);
-          setIsVerified(data.verified);
+          setIsVerified(data.user.email_verified_at !== null);
           setEmail(data.user.email);
         }
       } catch (error) {

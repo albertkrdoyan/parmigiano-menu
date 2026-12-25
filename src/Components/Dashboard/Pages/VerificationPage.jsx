@@ -70,7 +70,7 @@ export const VerificationPage = ({
       <button
         type="button"
         className="btn-secondary"
-        // onClick={}
+        onClick={() => window.location.reload()}
       >
         {Language.SignIn[language]}
       </button>
