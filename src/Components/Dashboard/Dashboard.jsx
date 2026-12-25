@@ -126,7 +126,8 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
 
     try {
       setLoading(true);
-      const uNameInfo = checkUsername(loginFieldRef.current.value);
+      const lfr = loginFieldRef.current.value;
+      const uNameInfo = checkUsername(lfr);
       const passwInfo = checkPassword(passwFieldRef.current.value, false);
 
       for (const [rule, isValid] of Object.entries(uNameInfo)) {
@@ -165,11 +166,10 @@ export const Dashboard = ({ setIsMenuPage, language }) => {
         return;
       }
 
-      setEmail(loginFieldRef.current.value);
+      setEmail(lfr);
       setIsVerified(false);
       setIsLoggedIn(true);
-      resendEmailClick();
-      // console.log()
+      await resendEmailClick();
     } catch (error) {
       console.error("Login error:", error);
       alert("Something went wrong. Please try again.");
